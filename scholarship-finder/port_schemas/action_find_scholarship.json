@@ -1,0 +1,66 @@
+{
+  "identifier": "find_scholarships",
+  "title": "Find Scholarships",
+  "icon": "Search",
+  "description": "Trigger scholarship discovery and application generation for a student.",
+  "trigger": {
+    "type": "self-service",
+    "operation": "CREATE",
+    "userInputs": {
+      "properties": {
+        "student_name": {
+          "type": "string",
+          "title": "Student Name",
+          "description": "Full student name."
+        },
+        "major": {
+          "type": "string",
+          "title": "Major / Field of Study",
+          "description": "Major / Field of Study."
+        },
+        "gpa": {
+          "type": "number",
+          "title": "GPA",
+          "description": "Grade Point Average (Optional)."
+        },
+        "academic_level": {
+          "type": "string",
+          "title": "Academic Level",
+          "enum": [
+            "High School Senior",
+            "Undergraduate",
+            "Graduate"
+          ],
+          "description": "Academic Level."
+        },
+        "background_context": {
+          "type": "string",
+          "title": "Background Context / Special Needs",
+          "description": "Background Context / Special Needs (Optional)."
+        }
+      },
+      "required": [
+        "student_name",
+        "major",
+        "academic_level"
+      ]
+    }
+  },
+  "invocationMethod": {
+    "type": "WEBHOOK",
+    "url": "http://localhost:8000/webhook",
+    "method": "POST",
+    "agent": false,
+    "synchronized": false,
+    "body": {
+      "runId": "{{ .run.id }}",
+      "inputs": {
+        "student_name": "{{ .inputs.student_name }}",
+        "major": "{{ .inputs.major }}",
+        "gpa": "{{ .inputs.gpa }}",
+        "academic_level": "{{ .inputs.academic_level }}",
+        "background_context": "{{ .inputs.background_context }}"
+      }
+    }
+  }
+}

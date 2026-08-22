@@ -1,0 +1,67 @@
+{
+  "identifier": "scholarship_match",
+  "title": "EdysseyGrant",
+  "icon": "Bounty",
+  "description": "Scholarship and grant opportunities discovered and processed by Edyssey platform.",
+  "schema": {
+    "properties": {
+      "student_name": {
+        "title": "Student Name",
+        "type": "string",
+        "description": "Full student name."
+      },
+      "scholarship_title": {
+        "title": "Scholarship Title",
+        "type": "string",
+        "description": "Target scholarship or grant name."
+      },
+      "award_amount": {
+        "title": "Award Amount",
+        "type": "string",
+        "description": "Monetary value or funding tier."
+      },
+      "deadline": {
+        "title": "Deadline",
+        "type": "string",
+        "description": "Application cutoff date."
+      },
+      "source_url": {
+        "title": "Source URL",
+        "type": "string",
+        "format": "url",
+        "description": "Origin scholarship link."
+      },
+      "extraction_tier": {
+        "title": "Extraction Tier",
+        "type": "string",
+        "enum": [
+          "FairWinds - Standard",
+          "Rerouted - Self-Healed"
+        ],
+        "description": "Scraping pipeline tier used."
+      },
+      "application_brief": {
+        "title": "Application Brief",
+        "type": "string",
+        "format": "markdown",
+        "description": "LLM-generated eligibility checklist and tailored essay outline."
+      },
+      "status": {
+        "title": "Status",
+        "type": "string",
+        "enum": [
+          "Discovered",
+          "Ready for Review",
+          "Application Drafted"
+        ],
+        "description": "Pipeline lifecycle state."
+      }
+    },
+    "required": [
+      "student_name",
+      "scholarship_title",
+      "status"
+    ]
+  },
+  "relations": {}
+}
