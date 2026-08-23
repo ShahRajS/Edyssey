@@ -4,6 +4,10 @@ Edyssey is an AI-powered scholarship matching engine and interactive application
 
 ---
 
+[![Edyssey: Autonomous Scholarship Discovery](https://repoclip.io/api/badge/9304fc6e-1f39-4376-86ab-a757a164f1c5)](https://repoclip.io/v/9304fc6e-1f39-4376-86ab-a757a164f1c5)
+
+---
+
 ## 🚀 Key Features
 
 * **Intake Discovery Form:** Quick entry for student profile metrics (Name, Major, GPA, Academic Level, optional Target Award Amount, and Background).
